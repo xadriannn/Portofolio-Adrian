@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Adrian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-badge {
+            transition: all 0.2s ease;
+        }
+        
+        .skill-badge:hover {
+            transform: scale(1.05);
+            background-color: #4f46e5;
+            color: white;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #4f46e5;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm py-4">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-indigo-600">
+                <span class="border-b-2 border-indigo-600">Portofolio Adrian</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-slate-600 hover:text-slate-900">Home</a>
+                <a href="#projects" class="nav-link text-slate-600 hover:text-slate-900">Projects</a>
+                <a href="#skills" class="nav-link text-slate-600 hover:text-slate-900">Skills</a>
+                <a href="#about" class="nav-link text-slate-600 hover:text-slate-900">About</a>
+                <a href="#contact" class="nav-link text-slate-600 hover:text-slate-900">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-slate-600">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                    Hi! I'm <span class="text-indigo-600">Adrian Syah Putra</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-slate-600">
+                    Fullstack Web Developer & Junior Game Developer
+                </h2>
+                <p class="text-lg text-slate-600 mb-8">
+                    I build clean, functional websites web application and games. Passionate about creating digital experiences that users love.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="px-6 py-3 border border-slate-300 rounded-lg font-medium hover:bg-slate-50 transition">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-indigo-100 rounded-full overflow-hidden border-4 border-indigo-200 shadow-lg">
+                    <img src="Assets/Profile Picture.png" alt="Profile" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+<section id="projects" class="py-16 px-4 max-w-6xl mx-auto bg-slate-50">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold mb-4">My Projects</h2>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+            Organized by category, showcasing my diverse skills in both web and game development.
+        </p>
+    </div>
+
+
+    <!-- Category Tabs -->
+    <div class="flex justify-center mb-12">
+        <div class="inline-flex rounded-md shadow-sm">
+            <button id="web-tab" class="px-6 py-3 text-sm font-medium rounded-l-lg border border-indigo-600 bg-indigo-600 text-white focus:z-10 focus:outline-none">
+                Web Development
+            </button>
+            <button id="game-tab" class="px-6 py-3 text-sm font-medium rounded-r-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-25 focus:z-10 focus:outline-none">
+                Game Development
+            </button>
+        </div>
+    </div>
+
+    <!-- Web Development Projects (Visible by default) -->
+    <div id="web-projects" class="projects-category">
+        <h3 class="text-2xl font-semibold mb-6 text-center text-indigo-600">
+            <i class="fas fa-code mr-2"></i> Web Projects
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="project-card bg-white rounded-lg overflow-hidden">
+                <div class="h-48 bg-indigo-100 overflow-hidden">
+                    <img src="Assets/Project Si Jete.png" alt="RAG Chatbot AI Website" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">RAG CHATBOT AI WEBSITE</h3>
+                    <p class="text-slate-600 mb-4">A chatbot website that utilizes AI to provide customer support and information.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">HTML/CSS</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">JavaScript</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">SQLite3</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#" class="text-slate-500 hover:text-slate-700">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- Project 4 -->
+            <div class="project-card bg-white rounded-lg overflow-hidden">
+                <div class="h-48 bg-indigo-100 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="3D Simulation Game" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">WEBSITE LANDINGPAGE FOR CLIENT</h3>
+                    <p class="text-slate-600 mb-4">Create a landing page for a hotel booking website.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">HTML/CSS</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">JavaScript</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">Figma</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#" class="text-slate-500 hover:text-slate-700">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Development Projects (Hidden by default) -->
+    <div id="game-projects" class="projects-category hidden">
+        <h3 class="text-2xl font-semibold mb-6 text-center text-indigo-600">
+            <i class="fas fa-gamepad mr-2"></i> Game Projects
+        </h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            <!-- Project 2 -->
+            <div class="project-card bg-white rounded-lg overflow-hidden">
+                <div class="h-48 bg-indigo-100 overflow-hidden">
+                    <img src="Assets/Project SkyFall.png" alt="2D SkyFall Jump" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">2D SkyFall Jump</h3>
+                    <p class="text-slate-600 mb-4">A simple platformer game with challenging jumps and obstacles.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">Godot</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">GDScript</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">Adobe Illustrator</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#" class="text-slate-500 hover:text-slate-700">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="project-card bg-white rounded-lg overflow-hidden">
+                <div class="h-48 bg-indigo-100 overflow-hidden">
+                    <img src="Assets/Project 3D Games.jpg" alt="3D Simulation Game" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2">3D Simulation Game</h3>
+                    <p class="text-slate-600 mb-4">A life simulation game with 3D environments and interactive elements.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">Godot</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">Blender</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">FL Studio</span>
+                        <span class="skill-badge px-3 py-1 bg-slate-100 rounded-full text-sm">3D Modeling</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium flex items-center">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#" class="text-slate-500 hover:text-slate-700">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-12">
+        <p class="text-slate-500 italic">
+            More projects in both categories coming soon as I continue my development journey.
+        </p>
+    </div>
+</section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">My Skills</h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Technologies and tools I'm comfortable working with.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-html5 text-3xl text-orange-500"></i>
+                </div>
+                <h3 class="font-medium">HTML5</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-css3-alt text-3xl text-blue-500"></i>
+                </div>
+                <h3 class="font-medium">CSS3</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-js text-3xl text-yellow-500"></i>
+                </div>
+                <h3 class="font-medium">JavaScript</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-react text-3xl text-blue-400"></i>
+                </div>
+                <h3 class="font-medium">React</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-node-js text-3xl text-green-500"></i>
+                </div>
+                <h3 class="font-medium">Node.js</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-database text-3xl text-blue-600"></i>
+                </div>
+                <h3 class="font-medium">SQLite3</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-git-alt text-3xl text-orange-600"></i>
+                </div>
+                <h3 class="font-medium">Git</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-xbox text-3xl text-purple-500"></i>
+                </div>
+                <h3 class="font-medium">Godot</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-unity text-3xl text-pink-500"></i>
+                </div>
+                <h3 class="font-medium">Unity</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-figma text-3xl text-red-400"></i>
+                </div>
+                <h3 class="font-medium">Figma</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fab fa-npm text-3xl text-red-500"></i>
+                </div>
+                <h3 class="font-medium">npm</h3>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-blender text-3xl text-gray-700"></i>
+                </div>
+                <h3 class="font-medium">Blender</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 max-w-6xl mx-auto bg-slate-50">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Working" class="w-full rounded-lg shadow-md">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-6">About Me</h2>
+                <p class="text-slate-600 mb-4">
+                    I'm a self-taught web developer with a passion for creating clean, functional websites and applications. My journey into coding started as a hobby and quickly turned into a career path I'm excited to pursue.
+                </p>
+                <p class="text-slate-600 mb-4">
+                    When I'm not coding, you can find me reading tech blogs, working on personal projects, or exploring new frameworks and libraries to add to my skillset.
+                </p>
+                <p class="text-slate-600 mb-6">
+                    I'm currently looking for opportunities to grow as a developer and contribute to meaningful projects.
+                </p>
+                <a href="#contact" class="inline-block px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+   <!-- Contact Section -->
+<section id="contact" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold mb-4">Contact Me</h2>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+            Let's connect! Chat directly via WhatsApp or send me a message below.
+        </p>
+    </div>
+    
+    <div class="max-w-2xl mx-auto">
+        <!-- WhatsApp Quick Contact -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fab fa-whatsapp text-3xl text-green-600"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Chat Directly on WhatsApp</h3>
+            <p class="text-slate-600 mb-6">Get quick responses by messaging me on WhatsApp</p>
+            <a href="https://wa.me/085782874597" 
+               class="inline-block px-8 py-3 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600 transition shadow-lg hover:shadow-green-500/30">
+                <i class="fab fa-whatsapp mr-2"></i> Chat Now
+            </a>
+        </div>
+               
+    <!-- Footer -->
+   <footer class="py-8 bg-slate-900 text-white w-full">
+  <div class="flex flex-col md:flex-row justify-between items-center w-full px-0">
+    <div class="mb-4 md:mb-0 px-4 md:px-16 w-full md:w-auto">
+      <div class="text-xl font-bold text-white mb-2">
+        <span class="border-b-2 border-indigo-500">Portofolio Adrian</span>
+      </div>
+      <p class="text-slate-400">Fullstack Web Developer & Junior Game Developer</p>
+    </div>
+    <div class="flex space-x-6 px-4 md:px-16 w-full md:w-auto justify-center md:justify-end">
+      <a href="https://github.com/xadriannn" class="text-slate-400 hover:text-white transition">
+        <i class="fab fa-github text-xl"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/adrian-syah-putra-yessir/" class="text-slate-400 hover:text-white transition">
+        <i class="fab fa-linkedin text-xl"></i>
+      </a>
+      <a href="https://www.instagram.com/_adriankun//" class="text-slate-400 hover:text-white transition">
+        <i class="fab fa-instagram text-xl"></i>
+      </a>
+    </div>
+  </div>
+  <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400 text-sm w-full px-4 md:px-0">
+    <p>&copy; 2025 Portofolio Adrian. All rights reserved.</p>
+  </div>
+</footer>
+
+
+    <script>
+        // Simple JavaScript for mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            // This would toggle a mobile menu - you can implement this as needed
+            alert('Mobile menu would open here. Implement as needed.');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+   <script>
+    // Tab functionality
+    document.getElementById('web-tab').addEventListener('click', function() {
+        document.getElementById('web-projects').classList.remove('hidden');
+        document.getElementById('game-projects').classList.add('hidden');
+        this.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        this.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+        document.getElementById('game-tab').classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        document.getElementById('game-tab').classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+    });
+
+    document.getElementById('game-tab').addEventListener('click', function() {
+        document.getElementById('game-projects').classList.remove('hidden');
+        document.getElementById('web-projects').classList.add('hidden');
+        this.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
+        this.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+        document.getElementById('web-tab').classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        document.getElementById('web-tab').classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
+    });
+</script>
+</body>
+</html>
